@@ -22,7 +22,7 @@ export function AIChatbot({ isOpen, onToggle }) {
     {
       id: 1,
       sender: 'bot',
-      text: `👋 Hi! I'm **Ask Me**, Nandha R's AI Assistant.\n\nI have complete knowledge of Nandha's **skills, data science experience at Gradtwin, AI/ML projects (DataClean AI, PaperBrain RAG, Voice Assistant, Property Valuation), education, and certifications**.\n\nHow can I help you today?`,
+      text: `👋 Hi! I'm **Ask Me**, Nandha R's AI Assistant.\n\nI have complete knowledge of Nandha's **skills, experience (NPGrowvex Web Developer & Gradtwin Data Scientist Intern), AI/ML projects (DataClean AI, PaperBrain RAG, Voice Assistant, Property Valuation), education, and certifications**.\n\nHow can I help you today?`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       action: null
     }

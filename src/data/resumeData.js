@@ -20,7 +20,7 @@ export const resumeData = {
     githubUsername: "nandha0911",
     avatar: "/profile.jpg",
     objective: "To work in an environment offering challenging career opportunities where I can apply and enhance my skills for solving diverse technical problems.",
-    summary: "Data Scientist and Computer Science Engineer with hands-on expertise in building intelligent automated data cleaning systems, architecting end-to-end Python data pipelines, building production-grade RAG AI chatbots, and training predictive machine learning models. Experienced in offline AI architectures, vector search with ChromaDB, hybrid dense+sparse retrieval, and ensemble learning."
+    summary: "Data Scientist and Computer Science Engineer with hands-on expertise in building intelligent automated data cleaning systems, architecting end-to-end Python data pipelines, building production-grade RAG AI chatbots, training predictive machine learning models, and developing responsive React 19 / TypeScript web applications. Experienced in offline AI architectures, vector search with ChromaDB, hybrid dense+sparse retrieval, and ensemble learning."
   },
 
   skills: {
@@ -31,7 +31,8 @@ export const resumeData = {
         skills: [
           { name: "Python", level: 92, badge: "Primary Language" },
           { name: "Java", level: 80, badge: "Core & OOP" },
-          { name: "SQL", level: 85, badge: "Data Querying" }
+          { name: "SQL", level: 85, badge: "Data Querying" },
+          { name: "TypeScript", level: 84, badge: "Typed Frontend" }
         ]
       },
       {
@@ -41,7 +42,7 @@ export const resumeData = {
           { name: "RAG (Retrieval-Augmented Generation)", level: 92, badge: "Production Deployed" },
           { name: "ChromaDB Vector Storage", level: 90, badge: "Dense Vector Search" },
           { name: "Local LLMs via Ollama", level: 88, badge: "Privacy-First AI" },
-          { name: "LLM APIs Integration", level: 90, badge: "Multi-Provider" },
+          { name: "LLM APIs & Prompt Engineering", level: 90, badge: "Multi-Provider" },
           { name: "Sentence Transformers & BM25", level: 86, badge: "Hybrid Search" }
         ]
       },
@@ -68,13 +69,23 @@ export const resumeData = {
         ]
       },
       {
-        name: "Frameworks & Deployment",
+        name: "Frontend & Web Development",
+        icon: "Code2",
+        skills: [
+          { name: "React 19", level: 88, badge: "Modern UI / SPA" },
+          { name: "Tailwind CSS", level: 88, badge: "Responsive Design" },
+          { name: "Vite", level: 86, badge: "Build & Optimization" },
+          { name: "HTML5 & CSS3", level: 90, badge: "Semantic Web" }
+        ]
+      },
+      {
+        name: "Backend, Tools & Deployment",
         icon: "Layers",
         skills: [
-          { name: "FastAPI", level: 90, badge: "High-Performance APIs" },
-          { name: "React.js", level: 85, badge: "Modern UI / UX" },
+          { name: "FastAPI & REST API Integrations", level: 90, badge: "High-Performance APIs" },
           { name: "Streamlit", level: 90, badge: "Interactive AI Apps" },
           { name: "Docker", level: 84, badge: "Containerization" },
+          { name: "Git / GitHub", level: 88, badge: "Version Control" },
           { name: "Python Data Pipelines", level: 92, badge: "Chunked Streaming ETL" }
         ]
       }
@@ -82,6 +93,22 @@ export const resumeData = {
   },
 
   experience: [
+    {
+      role: "Web Developer",
+      company: "NPGrowvex",
+      location: "Chennai, Tamil Nadu",
+      period: "Oct 2026 – Nov 2026",
+      status: "Completed Project",
+      liveDemoUrl: "https://npgrowvex.in",
+      highlights: [
+        "Designed, developed, and deployed a responsive digital agency web application using React 19, TypeScript, Vite, and Tailwind CSS.",
+        "Developed reusable UI components to ensure scalability, maintainability, and consistent user experience.",
+        "Implemented regex-based form validation, error handling, and asynchronous API integrations.",
+        "Optimized application performance and bundle size while maintaining code quality through manual code auditing and AI-assisted development workflows.",
+        "Managed end-to-end frontend development, UI implementation, testing, and deployment."
+      ],
+      technologies: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "REST APIs", "Git/GitHub"]
+    },
     {
       role: "Data Scientist Intern",
       company: "Gradtwin",

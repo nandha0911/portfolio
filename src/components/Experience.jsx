@@ -9,7 +9,8 @@ import {
   Terminal,
   TrendingUp,
   Cpu,
-  Database
+  Database,
+  ExternalLink
 } from 'lucide-react';
 import { resumeData } from '../data/resumeData';
 
@@ -85,21 +86,35 @@ export function Experience() {
                   ))}
                 </div>
 
-                {/* Technologies Used */}
-                <div>
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 dark:text-slate-400 font-bold mb-2.5">
-                    Core Technologies & Competencies:
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {exp.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono border border-slate-200/80 dark:border-slate-700/60"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                {/* Technologies Used & Live Link */}
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                  <div>
+                    <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 dark:text-slate-400 font-bold mb-2.5">
+                      Core Technologies & Competencies:
+                    </h4>
+                    <div className="flex flex-wrap gap-2">
+                      {exp.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono border border-slate-200/80 dark:border-slate-700/60"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
+
+                  {exp.liveDemoUrl && (
+                    <a
+                      href={exp.liveDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-500/10 hover:bg-brand-500 text-brand-600 dark:text-brand-400 hover:text-white text-xs font-mono font-semibold border border-brand-500/20 transition-all shrink-0"
+                    >
+                      <span>Live Demo</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
               </div>
             </div>

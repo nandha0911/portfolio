@@ -173,16 +173,19 @@ export function ResumeModal({ isOpen, onClose }) {
             </h2>
             <div className="text-xs text-slate-800 space-y-1">
               <div>
-                <strong>Programming Languages: </strong> Java, Python, SQL
+                <strong>Programming Languages: </strong> Java, Python, SQL, TypeScript
               </div>
               <div>
-                <strong>AI & Machine Learning: </strong> RAG, ChromaDB, Ollama, Predictive Modeling, Regression, Classification, Feature Engineering, Hyperparameter Tuning, Benchmarking, EDA
+                <strong>Frontend & Web: </strong> React 19, HTML, Vite, Tailwind CSS
+              </div>
+              <div>
+                <strong>AI & Machine Learning: </strong> RAG, ChromaDB, Ollama, LLM APIs, Prompt Engineering, Predictive Modeling, Regression, Classification, Feature Engineering, Hyperparameter Tuning, Benchmarking, EDA
               </div>
               <div>
                 <strong>NLP & Speech AI: </strong> Speech Recognition (SR), Natural Language Processing (NLP), Text-to-Speech (TTS), Sentence Transformers, BM25 Hybrid Search
               </div>
               <div>
-                <strong>Frameworks & APIs: </strong> FastAPI, Streamlit, LLM APIs, Python Data Pipelines
+                <strong>Backend, Tools & Deployment: </strong> FastAPI, REST API Integrations, Streamlit, Docker, Git/GitHub, Python Data Pipelines
               </div>
             </div>
           </div>
@@ -198,11 +201,19 @@ export function ResumeModal({ isOpen, onClose }) {
                   <span>{exp.period}</span>
                   <span>{exp.role} {exp.company}-{exp.location}</span>
                 </div>
-                <ul className="list-disc list-outside pl-4 space-y-1 text-slate-700 text-[11px] leading-relaxed">
-                  {exp.highlights.map((item, hIdx) => (
-                    <li key={hIdx}>{item}</li>
-                  ))}
-                </ul>
+                  <ul className="list-disc list-outside pl-4 space-y-1 text-slate-700 text-[11px] leading-relaxed">
+                    {exp.highlights.map((item, hIdx) => (
+                      <li key={hIdx}>{item}</li>
+                    ))}
+                    {exp.liveDemoUrl && (
+                      <li>
+                        <strong>Live Demo: </strong>
+                        <a href={exp.liveDemoUrl} target="_blank" rel="noopener noreferrer" className="text-teal-700 underline">
+                          {exp.liveDemoUrl.replace(/^https?:\/\//, '')}
+                        </a>
+                      </li>
+                    )}
+                  </ul>
               </div>
             ))}
           </div>

@@ -17,20 +17,20 @@ const knowledgeBase = [
   {
     id: 'experience',
     category: 'experience',
-    keywords: ['experience', 'work', 'job', 'gradtwin', 'chennai', 'company', 'role', 'internship', 'career', 'data scientist role', 'employment'],
-    questionExamples: ['explain your experience', 'tell me about your job at gradtwin', 'what is your current role', 'where do you work', 'tell me about your internship and work experience'],
+    keywords: ['experience', 'work', 'job', 'gradtwin', 'npgrowvex', 'web developer', 'chennai', 'company', 'role', 'internship', 'career', 'data scientist role', 'employment'],
+    questionExamples: ['explain your experience', 'tell me about your job at gradtwin', 'tell me about npgrowvex', 'what is your current role', 'where do you work', 'tell me about your internship and work experience'],
     generateAnswer: () => ({
-      text: `💼 **Experience:** **Data Scientist Intern** at **Gradtwin – Chennai** (${resumeData.experience[0].period})\n\n**Key Responsibilities & Achievements:**\n• **Data Pipelines:** Architected end-to-end Python pipelines and performed rigorous EDA on multi-source datasets to uncover actionable business insights.\n• **Predictive Modeling:** Developed regression & classification pipelines with systematic feature engineering and hyperparameter tuning.\n• **RAG AI Chatbot:** Designed & deployed a production-grade RAG chatbot integrating LLM APIs, ChromaDB vector storage, and semantic document retrieval.\n• **Data Preprocessing:** Cleaned & engineered features from complex, high-volume datasets reducing preprocessing time.\n• **Cross-functional Impact:** Collaborated with engineering & product teams to implement ML-driven operational solutions.`,
+      text: `💼 **Work Experience:**\n\n1. **Web Developer** at **NPGrowvex** (${resumeData.experience[0].period})\n• Designed, developed, and deployed a responsive digital agency web application using **React 19, TypeScript, Vite, and Tailwind CSS**.\n• Developed reusable UI components, regex-based form validation, error handling, and asynchronous API integrations.\n• Optimized bundle size & performance through manual code auditing and AI-assisted workflows.\n• **Live Demo:** npgrowvex.in\n\n2. **Data Scientist Intern** at **Gradtwin – Chennai** (${resumeData.experience[1].period})\n• **Data Pipelines:** Architected end-to-end Python pipelines and performed rigorous EDA on multi-source datasets.\n• **Predictive Modeling:** Developed regression & classification pipelines with feature engineering and hyperparameter tuning.\n• **RAG AI Chatbot:** Designed & deployed a production-grade RAG chatbot integrating LLM APIs, ChromaDB vector storage, and semantic retrieval.`,
       action: { label: 'Explore Experience Timeline', targetId: 'experience' }
     })
   },
   {
     id: 'skills_general',
     category: 'skills',
-    keywords: ['skill', 'skills', 'technologies', 'tech stack', 'what do you know', 'tools', 'platforms', 'strength', 'strongest skill'],
+    keywords: ['skill', 'skills', 'technologies', 'tech stack', 'what do you know', 'tools', 'platforms', 'strength', 'strongest skill', 'react', 'typescript', 'tailwind', 'vite', 'prompt engineering'],
     questionExamples: ['what are your skills', 'what technologies do you use', 'what is your strongest skill', 'what tech stack do you use'],
     generateAnswer: () => ({
-      text: `🧠 **Technical Skills Summary:**\n\n• **Programming Languages:** Java, Python, SQL\n• **AI & RAG:** Retrieval-Augmented Generation, ChromaDB Vector Storage, Local LLMs (Ollama), LLM APIs, Sentence Transformers & BM25 Hybrid Search\n• **Data Science & ML:** Exploratory Data Analysis (EDA), Predictive Modeling (Regression & Classification), Feature Engineering, Hyperparameter Tuning, Model Benchmarking\n• **Speech AI & NLP:** Speech Recognition (SR), Natural Language Processing (NLP), Text-to-Speech (TTS), Desktop Accessibility\n• **Frameworks & Tools:** FastAPI, Streamlit, Python Data Pipelines\n\n💪 **Strongest Areas:** Python Data Pipelines, RAG AI Architectures, and Predictive ML Modeling.`,
+      text: `🧠 **Technical Skills Summary:**\n\n• **Programming Languages:** Python, Java, SQL, TypeScript\n• **AI & RAG:** RAG, ChromaDB, Local LLMs (Ollama), LLM APIs, Prompt Engineering, Sentence Transformers & BM25 Hybrid Search\n• **Data Science & ML:** EDA, Predictive Modeling (Regression & Classification), Feature Engineering, Hyperparameter Tuning, Model Benchmarking\n• **Frontend & Web:** React 19, Tailwind CSS, Vite, HTML5\n• **Backend, Tools & Deployment:** FastAPI, REST API Integrations, Streamlit, Docker, Git/GitHub, Python Data Pipelines\n\n💪 **Strongest Areas:** Python Data Pipelines, RAG AI Architectures, Predictive ML Modeling, and React/TypeScript Frontend Development.`,
       action: { label: 'View Skills Matrix', targetId: 'skills' }
     })
   },
