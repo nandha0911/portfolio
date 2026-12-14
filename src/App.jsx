@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useTheme } from './hooks/useTheme';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -16,48 +15,38 @@ import { AIChatbot } from './components/AIChatbot';
 import { ResumeModal } from './components/ResumeModal';
 
 export function App() {
-  const { theme, toggleTheme, isDark } = useTheme();
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-dark-bg text-slate-900 dark:text-slate-100 flex flex-col transition-colors duration-300 relative selection:bg-brand-500 selection:text-white">
-      {/* Top Scroll Reading Progress */}
+    <div className="min-h-screen bg-[#F5F3EE] text-[#171717] flex flex-col relative selection:bg-[#315BFF] selection:text-[#F5F3EE]">
+      {/* Top Scroll Progress */}
       <ScrollProgress />
 
-      {/* Top Navigation */}
+      {/* Minimal Sticky Navigation */}
       <Navbar
-        isDark={isDark}
-        toggleTheme={toggleTheme}
         onOpenChat={() => setIsChatOpen(true)}
         onOpenResume={() => setIsResumeOpen(true)}
       />
 
-      {/* Main Content Sections */}
+      {/* Editorial Content Flow */}
       <main className="flex-1">
-        <Hero
-          isDark={isDark}
-          onOpenChat={() => setIsChatOpen(true)}
-          onOpenResume={() => setIsResumeOpen(true)}
-        />
+        <Hero onOpenResume={() => setIsResumeOpen(true)} />
         <About />
         <Skills />
-        <Experience />
         <Projects />
+        <Experience />
         <Education />
         <Certifications />
         <Contact />
       </main>
 
-      {/* Footer */}
-      <Footer
-        onOpenChat={() => setIsChatOpen(true)}
-        onOpenResume={() => setIsResumeOpen(true)}
-      />
+      {/* Minimal Footer */}
+      <Footer onOpenResume={() => setIsResumeOpen(true)} />
 
       {/* Floating Controls */}
       <BackToTop />
-      
+
       {/* Floating AI Chatbot Assistant */}
       <AIChatbot
         isOpen={isChatOpen}

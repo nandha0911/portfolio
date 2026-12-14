@@ -1,15 +1,5 @@
 import React, { useEffect } from 'react';
-import {
-  X,
-  ExternalLink,
-  Calendar,
-  Layers,
-  Sparkles,
-  CheckCircle2,
-  Cpu,
-  Target,
-  FileCode2
-} from 'lucide-react';
+import { X, ExternalLink, Calendar, CheckCircle2 } from 'lucide-react';
 import { GithubIcon } from './Icons';
 
 export function ProjectModal({ project, onClose }) {
@@ -34,96 +24,89 @@ export function ProjectModal({ project, onClose }) {
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/80 backdrop-blur-md animate-in fade-in duration-200 cursor-pointer"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#111111]/85 backdrop-blur-md cursor-pointer"
     >
       <div
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-6 text-slate-900 dark:text-slate-100 cursor-default"
+        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#F5F3EE] text-[#171717] border border-[#D8D4CA] p-6 sm:p-10 space-y-6 cursor-default shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
           aria-label="Close Project Modal"
-          className="absolute top-5 right-5 p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+          className="absolute top-6 right-6 p-2 rounded-full border border-[#D8D4CA] text-[#171717] hover:bg-[#171717] hover:text-[#F5F3EE] transition-colors"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
-        {/* Header Information */}
-        <div className="space-y-2 pr-8">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-mono font-semibold">
-              {project.category}
-            </span>
-            <span className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-mono flex items-center gap-1">
-              <Calendar className="w-3 h-3 text-brand-500" />
+        {/* Header */}
+        <div className="space-y-3 pr-10 border-b border-[#D8D4CA] pb-6">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-wider">
+            <span className="text-[#315BFF] font-semibold">{project.category}</span>
+            <span className="text-[#777777]">•</span>
+            <span className="inline-flex items-center gap-1 text-[#777777]">
+              <Calendar className="w-3.5 h-3.5" />
               {project.date}
             </span>
             {project.badge && (
-              <span className="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-mono">
-                {project.badge}
-              </span>
+              <>
+                <span className="text-[#777777]">•</span>
+                <span className="text-[#171717]">{project.badge}</span>
+              </>
             )}
           </div>
 
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight pt-1">
+          <h3 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#171717]">
             {project.title}
           </h3>
-
-          <p className="text-sm font-mono text-cyan-600 dark:text-cyan-400 font-medium">
-            {project.subtitle}
-          </p>
+          <p className="font-mono text-xs text-[#777777]">{project.subtitle}</p>
         </div>
 
-        {/* Objective Box */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 space-y-2">
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
-            <Target className="w-4 h-4" />
-            <span>Project Objective</span>
-          </div>
-          <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+        {/* Objective */}
+        <div className="space-y-1.5">
+          <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#777777]">
+            Objective
+          </h4>
+          <p className="text-sm sm:text-base text-[#171717] leading-relaxed">
             {project.objective}
           </p>
         </div>
 
-        {/* Detailed Architecture / Description */}
-        <div className="space-y-2">
-          <h4 className="text-sm font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
-            <Cpu className="w-4 h-4 text-brand-500" />
-            <span>Architecture & Methodology</span>
+        {/* Description */}
+        <div className="space-y-1.5">
+          <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#777777]">
+            Overview
           </h4>
-          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-sm text-[#171717]/85 leading-relaxed">
             {project.description}
           </p>
         </div>
 
-        {/* Key Features List */}
+        {/* Key Features */}
         <div className="space-y-3">
-          <h4 className="text-sm font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-cyan-500" />
-            <span>Key Engineering Highlights</span>
+          <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#777777]">
+            Key Features &amp; Architecture
           </h4>
-          <div className="space-y-2.5">
+          <div className="divide-y divide-[#D8D4CA] border-t border-b border-[#D8D4CA]">
             {project.keyFeatures.map((feature, idx) => (
-              <div key={idx} className="flex items-start gap-2.5 text-sm text-slate-600 dark:text-slate-300">
-                <CheckCircle2 className="w-4 h-4 text-brand-500 mt-0.5 shrink-0" />
+              <div key={idx} className="py-3 flex items-start gap-3 text-sm text-[#171717]/90">
+                <CheckCircle2 className="w-4 h-4 text-[#315BFF] shrink-0 mt-0.5" />
                 <span>{feature}</span>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Tech Stack Badges */}
-        <div className="space-y-2.5">
-          <h4 className="text-sm font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
-            <FileCode2 className="w-4 h-4 text-electric-500" />
-            <span>Technology Stack</span>
+        {/* Technologies */}
+        <div className="space-y-2">
+          <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#777777]">
+            Technologies
           </h4>
           <div className="flex flex-wrap gap-2">
             {project.technologies.map((tech) => (
               <span
                 key={tech}
-                className="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-mono font-medium border border-slate-200 dark:border-slate-700"
+                className="px-3 py-1 rounded-full border border-[#D8D4CA] text-xs font-mono text-[#171717]"
               >
                 {tech}
               </span>
@@ -131,42 +114,38 @@ export function ProjectModal({ project, onClose }) {
           </div>
         </div>
 
-        {/* Action Links */}
-        <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+        {/* Footer Links */}
+        <div className="pt-4 border-t border-[#D8D4CA] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-3">
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-black dark:hover:bg-slate-700 text-white text-xs font-semibold shadow-md transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#171717] text-[#F5F3EE] hover:bg-[#315BFF] font-mono text-xs uppercase tracking-wider transition-colors"
               >
                 <GithubIcon className="w-4 h-4" />
                 <span>View on GitHub</span>
               </a>
             )}
-            {project.liveDemoUrl ? (
+            {project.liveDemoUrl && (
               <a
                 href={project.liveDemoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-semibold shadow-md shadow-brand-500/20 transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#315BFF] text-[#315BFF] hover:bg-[#315BFF] hover:text-[#F5F3EE] font-mono text-xs uppercase tracking-wider transition-colors"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>Live Demo</span>
               </a>
-            ) : (
-              <span className="text-xs font-mono text-slate-400 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/50">
-                Offline AI / Local Python Pipeline
-              </span>
             )}
           </div>
 
           <button
             onClick={onClose}
-            className="px-4 py-2 text-xs font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white"
+            className="font-mono text-xs uppercase tracking-wider text-[#777777] hover:text-[#171717] transition-colors"
           >
-            Close Details
+            Close
           </button>
         </div>
       </div>

@@ -161,17 +161,15 @@ export function AIChatbot({ isOpen, onToggle }) {
           <button
             onClick={onToggle}
             aria-label="Open AI Assistant"
-            className="group relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-brand-500 via-teal-500 to-electric-600 text-white shadow-xl shadow-brand-500/30 hover:shadow-brand-500/50 hover:scale-105 active:scale-95 transition-all duration-300"
+            className="group relative flex items-center gap-2.5 px-5 py-3 rounded-full bg-[#171717] text-[#F5F3EE] border border-[#262626] shadow-xl hover:bg-[#315BFF] hover:border-[#315BFF] transition-all duration-300"
           >
             <div className="relative">
-              <Bot className="w-6 h-6 animate-pulse" />
-              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-400 border-2 border-white rounded-full"></span>
+              <Bot className="w-5 h-5" />
+              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-[#315BFF] group-hover:bg-[#F5F3EE] rounded-full"></span>
             </div>
             <div className="text-left">
-              <span className="font-bold text-xs tracking-wide block">Ask Me (AI)</span>
-              <span className="text-[9px] font-mono text-teal-100 block">AI Portfolio Assistant</span>
+              <span className="font-mono text-xs uppercase tracking-wider font-semibold block">Ask AI</span>
             </div>
-            <Sparkles className="w-3.5 h-3.5 text-amber-300 group-hover:rotate-12 transition-transform ml-1" />
           </button>
         )}
       </div>
@@ -179,28 +177,27 @@ export function AIChatbot({ isOpen, onToggle }) {
       {/* Floating Chat Modal Window */}
       {isOpen && (
         <div
-          className={`fixed z-50 transition-all duration-300 flex flex-col rounded-3xl bg-white dark:bg-dark-surface border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden ${
+          className={`fixed z-50 transition-all duration-300 flex flex-col bg-[#F5F3EE] text-[#171717] border border-[#D8D4CA] shadow-2xl overflow-hidden ${
             isExpanded
               ? 'inset-3 sm:inset-10'
               : 'bottom-4 right-4 w-[95vw] sm:w-[440px] h-[600px] max-h-[90vh]'
           }`}
         >
           {/* Header */}
-          <div className="p-4 bg-gradient-to-r from-slate-900 via-slate-800 to-teal-950 text-white flex items-center justify-between gap-2 shrink-0 border-b border-white/10">
+          <div className="p-4 bg-[#111111] text-[#F5F3EE] flex items-center justify-between gap-2 shrink-0 border-b border-[#262626]">
             <div className="flex items-center gap-3">
-              <div className="relative p-2 rounded-2xl bg-gradient-to-tr from-brand-400 to-electric-500 shadow-md">
-                <Bot className="w-5 h-5 text-white" />
-                <span className="absolute bottom-0 right-0 w-2 h-2 bg-emerald-400 rounded-full border border-slate-900"></span>
+              <div className="relative p-2 bg-[#315BFF]">
+                <Bot className="w-4 h-4 text-[#F5F3EE]" />
               </div>
               <div>
-                <h3 className="font-bold text-sm leading-none flex items-center gap-1.5">
+                <h3 className="font-display font-bold text-sm leading-none flex items-center gap-2">
                   <span>Ask Me</span>
-                  <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-brand-500/20 text-brand-300 border border-brand-500/30">
+                  <span className="px-1.5 py-0.5 text-[10px] font-mono uppercase tracking-wider border border-[#262626] text-[#315BFF]">
                     AI Assistant
                   </span>
                 </h3>
-                <p className="text-[11px] text-slate-300 mt-1">
-                  Portfolio & Resume Guide
+                <p className="text-[11px] font-mono text-[#777777] mt-1">
+                  Portfolio &amp; Resume Guide
                 </p>
               </div>
             </div>
@@ -241,7 +238,7 @@ export function AIChatbot({ isOpen, onToggle }) {
           </div>
 
           {/* Messages Area */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-slate-50/50 dark:bg-dark-bg/60">
+          <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-[#F5F3EE]">
             {messages.map((msg) => {
               const isBot = msg.sender === 'bot';
               return (
@@ -250,16 +247,16 @@ export function AIChatbot({ isOpen, onToggle }) {
                   className={`flex gap-2.5 ${isBot ? 'justify-start' : 'justify-end'}`}
                 >
                   {isBot && (
-                    <div className="w-7 h-7 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0 mt-0.5 border border-brand-500/20">
+                    <div className="w-7 h-7 bg-[#171717] text-[#F5F3EE] flex items-center justify-center shrink-0 mt-0.5">
                       <Bot className="w-4 h-4" />
                     </div>
                   )}
 
                   <div
-                    className={`max-w-[85%] rounded-2xl p-3.5 space-y-2 shadow-sm ${
+                    className={`max-w-[85%] p-3.5 space-y-2 ${
                       isBot
-                        ? 'bg-white dark:bg-dark-card border border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200'
-                        : 'bg-gradient-to-r from-brand-500 to-teal-600 text-white'
+                        ? 'bg-white border border-[#D8D4CA] text-[#171717]'
+                        : 'bg-[#315BFF] text-[#F5F3EE]'
                     }`}
                   >
                     {renderFormattedText(msg.text)}
@@ -339,7 +336,7 @@ export function AIChatbot({ isOpen, onToggle }) {
             <button
               type="submit"
               disabled={!inputQuery.trim() || isTyping}
-              className="p-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 disabled:opacity-50 text-white transition-all shadow-md shadow-brand-500/20"
+              className="p-2.5 bg-[#171717] hover:bg-[#315BFF] disabled:opacity-50 text-[#F5F3EE] transition-colors"
               title="Send Message"
             >
               <Send className="w-4 h-4" />

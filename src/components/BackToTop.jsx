@@ -5,19 +5,25 @@ export function BackToTop() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsVisible(window.scrollY > 400);
+    let ticking = false;
+    const updateVisibility = () => {
+      setIsVisible(window.scrollY > 500);
+      ticking = false;
     };
 
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateVisibility);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   if (!isVisible) return null;
@@ -26,9 +32,9 @@ export function BackToTop() {
     <button
       onClick={scrollToTop}
       aria-label="Back to Top"
-      className="fixed bottom-5 left-5 z-40 p-3 rounded-full bg-white/90 dark:bg-dark-card/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 shadow-xl backdrop-blur-md hover:bg-brand-500 hover:text-white dark:hover:bg-brand-500 dark:hover:text-white transition-all hover:scale-110 active:scale-95 group"
+      className="fixed bottom-5 left-5 z-40 p-3 rounded-full bg-[#171717] text-[#F5F3EE] border border-[#262626] hover:bg-[#315BFF] hover:border-[#315BFF] transition-all duration-300 shadow-lg group"
     >
-      <ArrowUp className="w-5 h-5 group-hover:-translate-y-0.5 transition-transform" />
+      <ArrowUp className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform" />
     </button>
   );
 }

@@ -1,160 +1,146 @@
 import React, { useState } from 'react';
-import {
-  Code2,
-  Bot,
-  BrainCircuit,
-  Mic,
-  Layers,
-  Sparkles,
-  Database,
-  CheckCircle,
-  Search
-} from 'lucide-react';
+import { Search } from 'lucide-react';
 import { resumeData } from '../data/resumeData';
-
-const iconMap = {
-  Code2: Code2,
-  Bot: Bot,
-  BrainCircuit: BrainCircuit,
-  Mic: Mic,
-  Layers: Layers
-};
+import { ScrollReveal } from './EditorialMotion';
 
 export function Skills() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchTerm, setSearchTerm] = useState('');
+  const [hoveredSkill, setHoveredSkill] = useState(null);
 
-  const categories = ['All', ...resumeData.skills.categories.map(c => c.name)];
+  const categories = ['All', ...resumeData.skills.categories.map((c) => c.name)];
 
-  const filteredCategories = resumeData.skills.categories.filter(cat => {
-    if (selectedCategory !== 'All' && cat.name !== selectedCategory) {
-      return false;
-    }
-    return true;
-  }).map(cat => {
-    if (!searchTerm) return cat;
-    const matchingSkills = cat.skills.filter(s =>
-      s.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      s.badge.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-    return {
-      ...cat,
-      skills: matchingSkills
-    };
-  }).filter(cat => cat.skills.length > 0);
+  const filteredCategories = resumeData.skills.categories
+    .filter((cat) => selectedCategory === 'All' || cat.name === selectedCategory)
+    .map((cat) => {
+      if (!searchTerm.trim()) return cat;
+      const q = searchTerm.toLowerCase();
+      return {
+        ...cat,
+        skills: cat.skills.filter(
+          (s) => s.name.toLowerCase().includes(q) || s.badge.toLowerCase().includes(q)
+        ),
+      };
+    })
+    .filter((cat) => cat.skills.length > 0);
 
   return (
-    <section id="skills" className="py-20 bg-white dark:bg-dark-bg relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-mono font-semibold uppercase tracking-wider">
-            <BrainCircuit className="w-3.5 h-3.5" />
-            <span>Technical Competencies</span>
+    <section
+      id="skills"
+      className="bg-[#F5F3EE] text-[#171717] py-24 sm:py-32 px-5 sm:px-8 lg:px-12 border-t border-[#D8D4CA]"
+    >
+      <div className="max-w-[1440px] mx-auto">
+        {/* Section Index */}
+        <ScrollReveal>
+          <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.2em] text-[#777777] mb-10">
+            <span>02 / Capabilities</span>
+            <span>Technical Stack</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Skills & Technologies
-          </h2>
-          <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
-            Categorized technical capabilities, libraries, and frameworks extracted directly from my project implementations and data science work.
-          </p>
+        </ScrollReveal>
+
+        {/* Oversized Heading + Filter Controls */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12 border-b border-[#D8D4CA]">
+          <div className="lg:col-span-7">
+            <ScrollReveal>
+              <h2 className="font-display font-bold uppercase tracking-[-0.04em] leading-[0.9] text-5xl sm:text-7xl">
+                SKILLS &amp; <span className="text-[#315BFF]">CRAFT.</span>
+              </h2>
+            </ScrollReveal>
+          </div>
+
+          <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-4">
+            {/* Search Input */}
+            <div className="relative w-full sm:w-64">
+              <Search className="w-3.5 h-3.5 text-[#777777] absolute left-0 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="Filter skills (e.g. RAG, React)..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full pl-6 pr-2 py-2 bg-transparent border-b border-[#D8D4CA] focus:border-[#315BFF] focus:outline-none text-xs font-mono text-[#171717] placeholder:text-[#777777] transition-colors"
+              />
+            </div>
+
+            {/* Editorial Filter Tabs */}
+            <div className="flex flex-wrap gap-x-4 gap-y-2 lg:justify-end">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  data-active={selectedCategory === cat}
+                  className={`editorial-underline font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                    selectedCategory === cat
+                      ? 'text-[#315BFF] font-semibold'
+                      : 'text-[#777777] hover:text-[#171717]'
+                  }`}
+                >
+                  {cat === 'All' ? 'All' : cat.split('&')[0].trim()}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Filter Controls & Search */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
-          {/* Category Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-none">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
-                  selectedCategory === cat
-                    ? 'bg-brand-500 text-white shadow-md shadow-brand-500/20 font-semibold scale-105'
-                    : 'bg-slate-100 dark:bg-dark-card text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+        {/* Expressive Typographic Skill Rows (No cards, no progress bars) */}
+        <div className="divide-y divide-[#D8D4CA]">
+          {filteredCategories.map((category, catIdx) => (
+            <ScrollReveal key={category.name} delay={catIdx * 50}>
+              <div className="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-baseline group">
+                {/* Category Label */}
+                <div className="lg:col-span-4 flex items-baseline gap-3">
+                  <span className="font-mono text-xs text-[#777777]">0{catIdx + 1}</span>
+                  <h3 className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold text-[#171717] group-hover:text-[#315BFF] transition-colors">
+                    {category.name}
+                  </h3>
+                </div>
 
-          {/* Quick Search */}
-          <div className="relative w-full md:w-64">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search skill (e.g. RAG, Python)..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-slate-100 dark:bg-dark-card border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800 dark:text-slate-200"
-            />
-          </div>
-        </div>
-
-        {/* Category Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredCategories.map((category) => {
-            const IconComponent = iconMap[category.icon] || Code2;
-            return (
-              <div
-                key={category.name}
-                className="p-6 rounded-3xl bg-slate-50/70 dark:bg-dark-card border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all group hover:border-brand-500/40 flex flex-col justify-between"
-              >
-                <div>
-                  {/* Category Header */}
-                  <div className="flex items-center gap-3 pb-4 border-b border-slate-200/60 dark:border-slate-800 mb-5">
-                    <div className="p-2.5 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 group-hover:scale-110 transition-transform">
-                      <IconComponent className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-slate-900 dark:text-white text-base">
-                        {category.name}
-                      </h3>
-                      <span className="text-[11px] font-mono text-slate-400">
-                        {category.skills.length} competencies
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Skills List with Progress */}
-                  <div className="space-y-4">
-                    {category.skills.map((skill) => (
-                      <div key={skill.name} className="space-y-1.5">
-                        <div className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-slate-800 dark:text-slate-200">
+                {/* Expressive Typography Skill List */}
+                <div className="lg:col-span-8 flex flex-wrap items-baseline gap-x-3 gap-y-3">
+                  {category.skills.map((skill, sIdx) => {
+                    const isHovered = hoveredSkill === `${category.name}-${skill.name}`;
+                    return (
+                      <React.Fragment key={skill.name}>
+                        <span
+                          onMouseEnter={() => setHoveredSkill(`${category.name}-${skill.name}`)}
+                          onMouseLeave={() => setHoveredSkill(null)}
+                          className="relative inline-flex items-baseline gap-2 cursor-default transition-all duration-300"
+                        >
+                          <span
+                            className={`font-display text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight transition-all duration-300 ${
+                              isHovered
+                                ? 'text-[#315BFF] tracking-normal font-bold'
+                                : 'text-[#171717] hover:text-[#315BFF]'
+                            }`}
+                          >
                             {skill.name}
                           </span>
-                          <span className="font-mono text-[11px] text-brand-600 dark:text-cyan-400 bg-brand-500/10 dark:bg-cyan-500/10 px-2 py-0.5 rounded-md font-medium">
+                          <span
+                            className={`font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border transition-all duration-300 ${
+                              isHovered
+                                ? 'opacity-100 translate-y-0 border-[#315BFF] text-[#315BFF] bg-[#315BFF]/5'
+                                : 'opacity-0 -translate-y-1 pointer-events-none hidden sm:inline-block border-transparent'
+                            }`}
+                          >
                             {skill.badge}
                           </span>
-                        </div>
-
-                        {/* Progress Bar */}
-                        <div className="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                          <div
-                            className="h-full bg-gradient-to-r from-brand-400 to-cyan-500 rounded-full transition-all duration-700 ease-out"
-                            style={{ width: `${skill.level}%` }}
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Category Card Footer */}
-                <div className="pt-4 mt-4 border-t border-slate-200/40 dark:border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400 font-mono">
-                  <span>{category.skills.length} Skills Included</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        </span>
+                        {sIdx < category.skills.length - 1 && (
+                          <span className="font-display text-2xl sm:text-3xl text-[#D8D4CA] select-none">
+                            /
+                          </span>
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
                 </div>
               </div>
-            );
-          })}
+            </ScrollReveal>
+          ))}
         </div>
 
         {filteredCategories.length === 0 && (
-          <div className="text-center py-12 p-8 rounded-2xl bg-slate-50 dark:bg-dark-card border border-slate-200 dark:border-slate-800 text-slate-500">
-            <p className="text-sm">No skills found matching "{searchTerm}". Try searching for Python, RAG, or SQL.</p>
+          <div className="py-16 text-center font-mono text-xs uppercase tracking-widest text-[#777777]">
+            No matching skills found for &ldquo;{searchTerm}&rdquo;.
           </div>
         )}
       </div>

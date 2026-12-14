@@ -1,19 +1,15 @@
 import React, { useState } from 'react';
 import {
-  Mail,
-  Phone,
-  MapPin,
   Send,
   CheckCircle2,
   AlertCircle,
   Copy,
   Check,
-  Sparkles,
-  MessageSquare,
-  Briefcase
+  ArrowUpRight
 } from 'lucide-react';
 import { LinkedinIcon, GithubIcon } from './Icons';
 import { resumeData } from '../data/resumeData';
+import { ScrollReveal, MagneticButton } from './EditorialMotion';
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -45,7 +41,6 @@ export function Contact() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Basic Validation
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setFormStatus({
         submitting: false,
@@ -71,7 +66,6 @@ export function Contact() {
 
     try {
       if (web3FormsKey) {
-        // Send via live Web3Forms API to recipient email
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: {
@@ -97,7 +91,6 @@ export function Contact() {
           throw new Error(result.message || 'Failed to submit form through email API');
         }
       } else {
-        // Direct email fallback: construct pre-filled mailto link so message opens in Gmail / Mail client
         const mailSubject = encodeURIComponent(formData.subject || `Portfolio Inquiry from ${formData.name}`);
         const mailBody = encodeURIComponent(
           `Hi Nandha,\n\nName: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
@@ -105,18 +98,8 @@ export function Contact() {
         window.open(`mailto:${resumeData.personal.email}?subject=${mailSubject}&body=${mailBody}`, '_blank');
       }
 
-      setFormStatus({
-        submitting: false,
-        submitted: true,
-        error: null
-      });
-
-      setFormData({
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
-      });
+      setFormStatus({ submitting: false, submitted: true, error: null });
+      setFormData({ name: '', email: '', subject: '', message: '' });
     } catch (err) {
       setFormStatus({
         submitting: false,
@@ -127,283 +110,237 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 bg-slate-100/60 dark:bg-dark-surface/40 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-mono font-semibold uppercase tracking-wider">
-            <MessageSquare className="w-3.5 h-3.5" />
-            <span>Let's Connect</span>
+    <section
+      id="contact"
+      className="bg-[#111111] text-[#F5F3EE] pt-24 sm:pt-36 pb-20 px-5 sm:px-8 lg:px-12"
+    >
+      <div className="max-w-[1440px] mx-auto">
+        {/* Section Index */}
+        <ScrollReveal>
+          <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.2em] text-[#777777] mb-10">
+            <span>07 / Get In Touch</span>
+            <span>Contact</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Get In Touch
+        </ScrollReveal>
+
+        {/* Huge Closing Headline */}
+        <ScrollReveal>
+          <h2 className="font-display font-bold uppercase tracking-[-0.045em] leading-[0.86] text-[14vw] sm:text-[10vw] lg:text-[8.5vw] pb-16 border-b border-[#262626]">
+            <span className="block">LET&apos;S</span>
+            <span className="block">CREATE</span>
+            <span className="block">SOMETHING</span>
+            <span className="block text-[#315BFF]">GREAT.</span>
           </h2>
-          <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
-            Reach out for data science collaborations, AI engineering roles, project discussions, or inquiries.
-          </p>
-        </div>
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start max-w-6xl mx-auto">
-          {/* Left Column: Direct Info Cards */}
-          <div className="lg:col-span-5 space-y-4">
-            <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-dark-card border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6">
-              <div>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                  Contact Information
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  Open for technical opportunities and AI/ML partnerships.
-                </p>
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pt-16 items-start">
+          {/* Left Column: Direct Details & Socials */}
+          <div className="lg:col-span-5 space-y-8">
+            <ScrollReveal>
+              <p className="text-base sm:text-lg text-[#F5F3EE]/80 leading-relaxed">
+                Reach out for data science collaborations, AI/ML roles, web development, or project inquiries.
+              </p>
+            </ScrollReveal>
 
-              {/* Email Card */}
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 overflow-hidden">
-                  <div className="p-2.5 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 shrink-0">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <div className="truncate">
-                    <span className="text-[11px] font-mono text-slate-400 block">Email</span>
+            <ScrollReveal delay={80}>
+              <div className="divide-y divide-[#262626] border-t border-b border-[#262626]">
+                {/* Email */}
+                <div className="py-5 flex items-center justify-between gap-4">
+                  <div className="min-w-0">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#777777] block mb-1">
+                      Email
+                    </span>
                     <a
                       href={`mailto:${resumeData.personal.email}`}
-                      className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:text-brand-500 truncate block"
+                      className="font-display text-lg sm:text-xl font-semibold text-[#F5F3EE] hover:text-[#315BFF] transition-colors truncate block"
                     >
                       {resumeData.personal.email}
                     </a>
                   </div>
+                  <button
+                    onClick={() => handleCopy(resumeData.personal.email, 'email')}
+                    aria-label="Copy email"
+                    className="p-2.5 rounded-full border border-[#262626] text-[#777777] hover:text-[#F5F3EE] hover:border-[#315BFF] transition-colors shrink-0"
+                  >
+                    {copiedField === 'email' ? <Check className="w-4 h-4 text-[#315BFF]" /> : <Copy className="w-4 h-4" />}
+                  </button>
                 </div>
 
-                <button
-                  onClick={() => handleCopy(resumeData.personal.email, 'email')}
-                  className="p-2 rounded-xl bg-white dark:bg-slate-700 text-slate-500 hover:text-brand-500 border border-slate-200 dark:border-slate-600 transition-colors shrink-0"
-                  title="Copy email to clipboard"
-                >
-                  {copiedField === 'email' ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
-                </button>
-              </div>
-
-              {/* Phone Card */}
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
-                    <Phone className="w-5 h-5" />
-                  </div>
+                {/* Phone */}
+                <div className="py-5 flex items-center justify-between gap-4">
                   <div>
-                    <span className="text-[11px] font-mono text-slate-400 block">Phone / WhatsApp</span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#777777] block mb-1">
+                      Phone / WhatsApp
+                    </span>
                     <a
                       href={`tel:${resumeData.personal.phone.replace(/[^0-9+]/g, '')}`}
-                      className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:text-emerald-500 block"
+                      className="font-display text-lg sm:text-xl font-semibold text-[#F5F3EE] hover:text-[#315BFF] transition-colors block"
                     >
                       {resumeData.personal.phone}
                     </a>
                   </div>
+                  <button
+                    onClick={() => handleCopy(resumeData.personal.phone, 'phone')}
+                    aria-label="Copy phone"
+                    className="p-2.5 rounded-full border border-[#262626] text-[#777777] hover:text-[#F5F3EE] hover:border-[#315BFF] transition-colors shrink-0"
+                  >
+                    {copiedField === 'phone' ? <Check className="w-4 h-4 text-[#315BFF]" /> : <Copy className="w-4 h-4" />}
+                  </button>
                 </div>
 
-                <button
-                  onClick={() => handleCopy(resumeData.personal.phone, 'phone')}
-                  className="p-2 rounded-xl bg-white dark:bg-slate-700 text-slate-500 hover:text-emerald-500 border border-slate-200 dark:border-slate-600 transition-colors shrink-0"
-                  title="Copy phone to clipboard"
-                >
-                  {copiedField === 'phone' ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
-                </button>
-              </div>
-
-              {/* Current Location Card */}
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 shrink-0">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono text-slate-400 block">Current Location</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-semibold border border-cyan-500/20">Chennai</span>
+                {/* Locations */}
+                <div className="py-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#777777] block mb-1">
+                      Current Location
+                    </span>
+                    <span className="text-sm font-medium text-[#F5F3EE]">
+                      {resumeData.personal.currentLocation}
+                    </span>
                   </div>
-                  <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 block mt-0.5">
-                    {resumeData.personal.currentLocation}
-                  </span>
-                </div>
-              </div>
-
-              {/* Native Location Card */}
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 shrink-0">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono text-slate-400 block">Native Location</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-teal-500/10 text-teal-600 dark:text-teal-400 font-semibold border border-teal-500/20">Hometown</span>
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#777777] block mb-1">
+                      Native Location
+                    </span>
+                    <span className="text-sm font-medium text-[#F5F3EE]">
+                      {resumeData.personal.nativeLocation}
+                    </span>
                   </div>
-                  <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 block mt-0.5">
-                    {resumeData.personal.nativeLocation}
-                  </span>
                 </div>
               </div>
+            </ScrollReveal>
 
-              {/* Work Availability Card */}
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
-                  <Briefcase className="w-5 h-5" />
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono text-slate-400 block">Work Availability</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">Open to Relocation</span>
-                  </div>
-                  <span className="text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400 block mt-0.5">
-                    Full-Time, Contract & Remote AI Roles
-                  </span>
-                </div>
-              </div>
-
-              {/* Social Links */}
-              <div className="pt-2 grid grid-cols-2 gap-3">
+            {/* Social Links */}
+            <ScrollReveal delay={140}>
+              <div className="flex flex-wrap items-center gap-6">
                 <a
                   href={resumeData.personal.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 p-3 rounded-2xl bg-[#0a66c2]/10 hover:bg-[#0a66c2] text-[#0a66c2] hover:text-white font-semibold text-xs transition-all"
+                  className="editorial-underline inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#F5F3EE] hover:text-[#315BFF] transition-colors"
                 >
                   <LinkedinIcon className="w-4 h-4" />
                   <span>LinkedIn</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
                 <a
                   href={resumeData.personal.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 p-3 rounded-2xl bg-slate-200 dark:bg-slate-800 hover:bg-black dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 hover:text-white font-semibold text-xs transition-all"
+                  className="editorial-underline inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#F5F3EE] hover:text-[#315BFF] transition-colors"
                 >
                   <GithubIcon className="w-4 h-4" />
                   <span>GitHub</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
 
-          {/* Right Column: Contact Form */}
+          {/* Right Column: Minimal Editorial Contact Form */}
           <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-dark-card border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6">
-              <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-                  Send a Direct Message
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  Messages will be delivered directly to <strong className="text-brand-600 dark:text-brand-400 font-mono">krnandha143@gmail.com</strong>.
-                </p>
-              </div>
-
-              {/* Success Notification */}
-              {formStatus.submitted && (
-                <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 flex items-start gap-3 text-xs sm:text-sm animate-in fade-in">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="font-bold">Message Delivered Successfully!</h4>
-                    <p className="mt-0.5 text-xs text-emerald-600 dark:text-emerald-400">
-                      Thank you for reaching out. I have received your message and will reply via email soon.
-                    </p>
+            <ScrollReveal delay={100}>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                {formStatus.submitted && (
+                  <div className="p-4 border border-[#315BFF] bg-[#315BFF]/10 text-[#F5F3EE] flex items-start gap-3 text-xs sm:text-sm">
+                    <CheckCircle2 className="w-5 h-5 text-[#315BFF] shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="font-bold">Message Delivered Successfully!</h4>
+                      <p className="mt-0.5 text-xs text-[#F5F3EE]/80">
+                        Thank you for reaching out. I will reply via email soon.
+                      </p>
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
 
-              {/* Error Notification */}
-              {formStatus.error && (
-                <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 flex items-start gap-3 text-xs sm:text-sm animate-in fade-in">
-                  <AlertCircle className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="font-bold">Unable to Send</h4>
-                    <p className="mt-0.5 text-xs text-rose-600 dark:text-rose-400">
-                      {formStatus.error}
-                    </p>
+                {formStatus.error && (
+                  <div className="p-4 border border-rose-500/60 bg-rose-500/10 text-rose-200 flex items-start gap-3 text-xs sm:text-sm">
+                    <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="font-bold">Unable to Send</h4>
+                      <p className="mt-0.5 text-xs">{formStatus.error}</p>
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
 
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* Name Input */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-mono font-medium text-slate-700 dark:text-slate-300">
-                      Your Name <span className="text-rose-500">*</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#777777] block">
+                      Your Name *
                     </label>
                     <input
                       type="text"
                       name="name"
                       required
-                      placeholder="e.g. Alex Johnson"
+                      placeholder="Alex Johnson"
                       value={formData.name}
                       onChange={handleChange}
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      className="w-full py-3 bg-transparent border-b border-[#262626] focus:border-[#315BFF] focus:outline-none text-sm text-[#F5F3EE] placeholder:text-[#777777]/60 transition-colors"
                     />
                   </div>
 
-                  {/* Email Input */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-mono font-medium text-slate-700 dark:text-slate-300">
-                      Email Address <span className="text-rose-500">*</span>
+                  <div className="space-y-2">
+                    <label className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#777777] block">
+                      Email Address *
                     </label>
                     <input
                       type="email"
                       name="email"
                       required
-                      placeholder="e.g. alex@company.com"
+                      placeholder="alex@company.com"
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      className="w-full py-3 bg-transparent border-b border-[#262626] focus:border-[#315BFF] focus:outline-none text-sm text-[#F5F3EE] placeholder:text-[#777777]/60 transition-colors"
                     />
                   </div>
                 </div>
 
-                {/* Subject Input */}
-                <div className="space-y-1.5">
-                  <label className="text-xs font-mono font-medium text-slate-700 dark:text-slate-300">
+                <div className="space-y-2">
+                  <label className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#777777] block">
                     Subject
                   </label>
                   <input
                     type="text"
                     name="subject"
-                    placeholder="e.g. Data Science Opportunity / AI Collaboration"
+                    placeholder="Data Science / AI Collaboration"
                     value={formData.subject}
                     onChange={handleChange}
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full py-3 bg-transparent border-b border-[#262626] focus:border-[#315BFF] focus:outline-none text-sm text-[#F5F3EE] placeholder:text-[#777777]/60 transition-colors"
                   />
                 </div>
 
-                {/* Message Input */}
-                <div className="space-y-1.5">
-                  <label className="text-xs font-mono font-medium text-slate-700 dark:text-slate-300">
-                    Message <span className="text-rose-500">*</span>
+                <div className="space-y-2">
+                  <label className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#777777] block">
+                    Message *
                   </label>
                   <textarea
                     name="message"
                     rows={4}
                     required
-                    placeholder="Write your message here..."
+                    placeholder="Tell me about your project or opportunity..."
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none"
-                  ></textarea>
+                    className="w-full py-3 bg-transparent border-b border-[#262626] focus:border-[#315BFF] focus:outline-none text-sm text-[#F5F3EE] placeholder:text-[#777777]/60 resize-none transition-colors"
+                  />
                 </div>
 
-                {/* Submit Button */}
-                <button
-                  type="submit"
-                  disabled={formStatus.submitting}
-                  className="w-full sm:w-auto px-8 py-3 rounded-xl bg-gradient-to-r from-brand-500 to-teal-600 hover:from-brand-600 hover:to-teal-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-brand-500/25 flex items-center justify-center gap-2 transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50"
-                >
-                  {formStatus.submitting ? (
-                    <>
-                      <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
-                      <span>Sending Message...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4" />
-                      <span>Send Message</span>
-                    </>
-                  )}
-                </button>
+                <div className="pt-2">
+                  <MagneticButton
+                    type="submit"
+                    className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#315BFF] text-[#F5F3EE] hover:bg-[#F5F3EE] hover:text-[#111111] font-mono text-xs uppercase tracking-[0.16em] font-semibold transition-colors disabled:opacity-50"
+                  >
+                    {formStatus.submitting ? (
+                      <span>Sending...</span>
+                    ) : (
+                      <>
+                        <span>Send Message</span>
+                        <Send className="w-4 h-4" />
+                      </>
+                    )}
+                  </MagneticButton>
+                </div>
               </form>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </div>

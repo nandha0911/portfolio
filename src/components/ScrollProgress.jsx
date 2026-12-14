@@ -4,22 +4,30 @@ export function ScrollProgress() {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
+    let ticking = false;
+    const updateScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      setScrollProgress(progress);
+      ticking = false;
+    };
+
     const handleScroll = () => {
-      const totalScroll = document.documentElement.scrollTop;
-      const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      if (windowHeight > 0) {
-        setScrollProgress((totalScroll / windowHeight) * 100);
+      if (!ticking) {
+        window.requestAnimationFrame(updateScroll);
+        ticking = true;
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 w-full h-1 z-50 bg-slate-200/40 dark:bg-slate-800/40 backdrop-blur-sm">
+    <div className="fixed top-0 left-0 right-0 h-[2px] z-[60] bg-transparent pointer-events-none">
       <div
-        className="h-full bg-gradient-to-r from-brand-400 via-cyan-400 to-electric-500 transition-all duration-150 ease-out shadow-[0_0_10px_rgba(45,212,191,0.7)]"
+        className="h-full bg-[#315BFF] transition-[width] duration-100 ease-out"
         style={{ width: `${scrollProgress}%` }}
       />
     </div>

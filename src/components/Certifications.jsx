@@ -1,102 +1,62 @@
 import React from 'react';
-import {
-  Award,
-  Trophy,
-  CheckCircle,
-  FileCheck,
-  Calendar,
-  Building2,
-  ExternalLink,
-  Sparkles
-} from 'lucide-react';
 import { resumeData } from '../data/resumeData';
+import { ScrollReveal } from './EditorialMotion';
 
 export function Certifications() {
   return (
-    <section id="certifications" className="py-20 bg-white dark:bg-dark-bg relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-mono font-semibold uppercase tracking-wider">
-            <Trophy className="w-3.5 h-3.5" />
-            <span>Honors & Training</span>
+    <section
+      id="certifications"
+      className="bg-[#F5F3EE] text-[#171717] py-20 sm:py-28 px-5 sm:px-8 lg:px-12 border-t border-[#D8D4CA]"
+    >
+      <div className="max-w-[1440px] mx-auto">
+        {/* Section Index */}
+        <ScrollReveal>
+          <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.2em] text-[#777777] mb-10">
+            <span>06 / Honors &amp; Training</span>
+            <span>Certifications</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Certifications & Achievements
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <h2 className="font-display font-bold uppercase tracking-[-0.04em] leading-[0.9] text-4xl sm:text-6xl lg:text-7xl pb-12 border-b border-[#D8D4CA]">
+            CERTIFICATIONS &amp; <span className="text-[#315BFF]">AWARDS.</span>
           </h2>
-          <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
-            Professional training programs, inter-college competitive wins, and specialized technical certifications.
-          </p>
-        </div>
+        </ScrollReveal>
 
-        {/* Certifications Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-          {resumeData.certifications.map((cert) => {
-            const isPrize = cert.badge.includes('1st Prize');
-            return (
-              <div
-                key={cert.id}
-                className={`p-6 sm:p-7 rounded-3xl border transition-all duration-300 relative overflow-hidden group flex flex-col justify-between ${
-                  isPrize
-                    ? 'bg-gradient-to-br from-amber-500/5 via-white to-amber-500/10 dark:from-amber-950/20 dark:via-dark-card dark:to-amber-900/10 border-amber-500/30 shadow-md hover:shadow-amber-500/10 hover:border-amber-500/60'
-                    : 'bg-slate-50/70 dark:bg-dark-card border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-brand-500/40'
-                }`}
-              >
-                {/* Glow Effect for Top Prize */}
-                {isPrize && (
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform pointer-events-none"></div>
-                )}
+        <div className="divide-y divide-[#D8D4CA]">
+          {resumeData.certifications.map((cert, idx) => (
+            <ScrollReveal key={cert.id} delay={idx * 50}>
+              <div className="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 items-baseline group">
+                <div className="lg:col-span-2 flex items-baseline gap-3">
+                  <span className="font-mono text-xs text-[#777777]">0{idx + 1}</span>
+                  <span className="font-mono text-sm font-semibold text-[#171717]">{cert.year}</span>
+                </div>
 
-                <div className="space-y-4">
-                  {/* Top Badges */}
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`px-3 py-1 rounded-full text-xs font-mono font-semibold ${
-                        isPrize
-                          ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30'
-                          : 'bg-brand-500/10 text-brand-600 dark:text-brand-400'
-                      }`}
-                    >
-                      {cert.badge}
-                    </span>
-                    <span className="flex items-center gap-1 text-xs font-mono text-slate-400">
-                      <Calendar className="w-3.5 h-3.5 text-brand-500" />
-                      {cert.year}
-                    </span>
-                  </div>
-
-                  {/* Title & Institution */}
-                  <div className="space-y-1.5">
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-500 transition-colors leading-snug">
-                      {cert.title}
-                    </h3>
-                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
-                      <Building2 className="w-4 h-4 text-cyan-500 shrink-0" />
-                      <span>{cert.issuer}</span>
-                    </div>
-                  </div>
-
-                  {/* Description */}
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <div className="lg:col-span-6 space-y-1.5">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#171717] group-hover:text-[#315BFF] transition-colors">
+                    {cert.title}
+                  </h3>
+                  <p className="font-mono text-xs uppercase tracking-wider text-[#777777]">
+                    {cert.issuer}
+                  </p>
+                  <p className="text-sm text-[#171717]/80 leading-relaxed pt-1">
                     {cert.description}
                   </p>
                 </div>
 
-                {/* Footer Tag */}
-                <div className="pt-4 mt-4 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
-                  <span>Category: {cert.category}</span>
-                  {cert.verificationCode ? (
-                    <span className="text-[11px] text-brand-600 dark:text-brand-400 font-mono flex items-center gap-1">
-                      <CheckCircle className="w-3.5 h-3.5 text-emerald-500" />
+                <div className="lg:col-span-4 lg:text-right space-y-1">
+                  <span className="inline-block font-mono text-[11px] uppercase tracking-wider px-3 py-1 rounded-full border border-[#D8D4CA] text-[#171717]">
+                    {cert.badge}
+                  </span>
+                  {cert.verificationCode && (
+                    <div className="font-mono text-[11px] text-[#315BFF] pt-1">
                       ID: {cert.verificationCode}
-                    </span>
-                  ) : (
-                    <CheckCircle className="w-4 h-4 text-emerald-500" />
+                    </div>
                   )}
                 </div>
               </div>
-            );
-          })}
+            </ScrollReveal>
+          ))}
         </div>
       </div>
     </section>

@@ -1,219 +1,135 @@
 import React from 'react';
-import {
-  User,
-  Target,
-  Sparkles,
-  MapPin,
-  Mail,
-  Phone,
-  Award,
-  BookOpen,
-  Briefcase,
-  CheckCircle2
-} from 'lucide-react';
-import { LinkedinIcon, GithubIcon } from './Icons';
+import { ArrowUpRight } from 'lucide-react';
 import { resumeData } from '../data/resumeData';
+import { ScrollReveal } from './EditorialMotion';
 import profileImg from '../assets/profile.jpg';
 
 export function About() {
   return (
-    <section id="about" className="py-20 bg-slate-100/60 dark:bg-dark-surface/40 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-mono font-semibold uppercase tracking-wider">
-            <User className="w-3.5 h-3.5" />
-            <span>Profile Overview</span>
+    <section
+      id="about"
+      className="bg-[#F5F3EE] text-[#171717] py-24 sm:py-32 px-5 sm:px-8 lg:px-12 border-t border-[#D8D4CA]"
+    >
+      <div className="max-w-[1440px] mx-auto">
+        {/* Section Index */}
+        <ScrollReveal>
+          <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.2em] text-[#777777] mb-12 sm:mb-16">
+            <span>01 / Identity</span>
+            <span>About Me</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            About Me
-          </h2>
-          <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
-            Professional background, career vision, and foundational expertise based directly on my resume.
-          </p>
-        </div>
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Career Objective & Summary */}
-          <div className="lg:col-span-7 space-y-6">
-            {/* Career Objective Card */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-dark-card border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden group hover:border-brand-500/50 transition-all">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-brand-500/10 rounded-full blur-2xl group-hover:scale-125 transition-transform"></div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Column: Oversized Typographic Statement + Portrait */}
+          <div className="lg:col-span-7 space-y-10">
+            <ScrollReveal>
+              <h2 className="font-display font-bold uppercase tracking-[-0.04em] leading-[0.9] text-5xl sm:text-7xl xl:text-[5.5rem]">
+                <span className="block">NOT JUST CODE.</span>
+                <span className="block">I CREATE</span>
+                <span className="block text-[#315BFF]">EXPERIENCES.</span>
+              </h2>
+            </ScrollReveal>
 
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400">
-                  <Target className="w-5 h-5" />
-                </div>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                  Career Objective
-                </h3>
-              </div>
-
-              <blockquote className="text-base sm:text-lg italic font-medium text-slate-700 dark:text-slate-200 border-l-4 border-brand-500 pl-4 py-1 leading-relaxed">
-                "{resumeData.personal.objective}"
-              </blockquote>
-            </div>
-
-            {/* Profile Breakdown */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-dark-card border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
-                  <Sparkles className="w-5 h-5" />
-                </div>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                  Professional Focus & Strengths
-                </h3>
-              </div>
-
-              <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-                With hands-on data science experience building production data pipelines and RAG systems at <strong>Gradtwin – Chennai</strong>, I combine computer science engineering principles with advanced machine learning, predictive modeling, and natural language processing to solve real-world technical problems.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/50">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900 dark:text-white">AutoML & Data Profiling</h4>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">13+ anomaly detection, 97.8% voting ensemble & zero-OOM 3M+ streaming.</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/50">
-                  <CheckCircle2 className="w-4 h-4 text-cyan-500 mt-0.5 shrink-0" />
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900 dark:text-white">RAG AI & Vector Storage</h4>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Production RAG, ChromaDB vector indexing & offline Ollama LLMs.</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/50">
-                  <CheckCircle2 className="w-4 h-4 text-brand-500 mt-0.5 shrink-0" />
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900 dark:text-white">End-to-End Data Pipelines</h4>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">EDA, multi-source ingestion, and automated PDF audit reporting.</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/50">
-                  <CheckCircle2 className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900 dark:text-white">Speech AI & Desktop UX</h4>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Speech Recognition, NLP intent, TTS audio feedback & accessibility.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Contact & Fact Badges */}
-          <div className="lg:col-span-5 space-y-4">
-            <div className="p-6 rounded-3xl bg-white dark:bg-dark-card border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
-              {/* Profile Mini Header */}
-              <div className="flex items-center gap-3.5 pb-3 border-b border-slate-200/60 dark:border-slate-800/80">
-                <div className="relative">
+            <ScrollReveal delay={120}>
+              <div className="flex flex-col sm:flex-row items-start sm:items-end gap-6 pt-2">
+                <div className="w-48 sm:w-56 aspect-[4/5] overflow-hidden bg-[#EBE8E0] border border-[#D8D4CA] shrink-0 group">
                   <img
                     src={profileImg}
                     alt={resumeData.personal.name}
-                    className="w-14 h-14 rounded-2xl object-cover object-top border-2 border-brand-500/50 shadow-md"
+                    className="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
                   />
-                  <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-white dark:border-dark-card rounded-full"></span>
                 </div>
-                <div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white leading-snug">
-                    {resumeData.personal.name}
-                  </h3>
-                  <p className="text-xs font-mono text-cyan-600 dark:text-cyan-400 font-medium">
-                    Data Scientist & AI / ML Engineer
+                <div className="space-y-2 pb-1">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#777777]">
+                    {resumeData.personal.name} — Portfolio
                   </p>
-                </div>
-              </div>
-
-              <h3 className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">
-                Quick Facts & Contact Info
-              </h3>
-
-              <div className="space-y-3 text-sm">
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
-                  <MapPin className="w-4 h-4 text-cyan-500 shrink-0" />
-                  <div>
-                    <span className="text-xs text-slate-400 block font-mono">Current Location</span>
-                    <span className="font-medium text-slate-800 dark:text-slate-200">{resumeData.personal.currentLocation}</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
-                  <MapPin className="w-4 h-4 text-teal-500 shrink-0" />
-                  <div>
-                    <span className="text-xs text-slate-400 block font-mono">Native Location</span>
-                    <span className="font-medium text-slate-800 dark:text-slate-200">{resumeData.personal.nativeLocation}</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
-                  <Briefcase className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <div>
-                    <span className="text-xs text-slate-400 block font-mono">Availability / Status</span>
-                    <span className="font-medium text-emerald-600 dark:text-emerald-400">Open to Full-Time / AI Roles</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
-                  <Mail className="w-4 h-4 text-cyan-500 shrink-0" />
-                  <div className="truncate">
-                    <span className="text-xs text-slate-400 block font-mono">Email Address</span>
+                  <p className="text-sm text-[#171717] font-medium max-w-xs leading-relaxed">
+                    {resumeData.personal.title}
+                  </p>
+                  <div className="flex items-center gap-4 pt-2 font-mono text-xs">
                     <a
-                      href={`mailto:${resumeData.personal.email}`}
-                      className="font-medium text-slate-800 dark:text-slate-200 hover:text-brand-500 transition-colors"
+                      href={resumeData.personal.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="editorial-underline inline-flex items-center gap-1 text-[#171717] hover:text-[#315BFF]"
                     >
-                      {resumeData.personal.email}
+                      <span>LinkedIn</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                    <a
+                      href={resumeData.personal.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="editorial-underline inline-flex items-center gap-1 text-[#171717] hover:text-[#315BFF]"
+                    >
+                      <span>GitHub</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   </div>
                 </div>
+              </div>
+            </ScrollReveal>
+          </div>
 
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
-                  <Phone className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <div>
-                    <span className="text-xs text-slate-400 block font-mono">Phone Number</span>
-                    <a
-                      href={`tel:${resumeData.personal.phone.replace(/[^0-9+]/g, '')}`}
-                      className="font-medium text-slate-800 dark:text-slate-200 hover:text-emerald-500 transition-colors"
-                    >
-                      {resumeData.personal.phone}
-                    </a>
-                  </div>
+          {/* Right Column: Progressive Paragraphs & Factual Details */}
+          <div className="lg:col-span-5 space-y-8 lg:pt-4">
+            <ScrollReveal delay={100}>
+              <div className="space-y-2 border-l-2 border-[#315BFF] pl-5">
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#777777]">
+                  Career Objective
+                </span>
+                <p className="text-lg sm:text-xl font-medium text-[#171717] leading-relaxed">
+                  &ldquo;{resumeData.personal.objective}&rdquo;
+                </p>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={180}>
+              <p className="text-base text-[#171717]/85 leading-relaxed">
+                With hands-on data science experience building production data pipelines and RAG systems at{' '}
+                <strong className="font-semibold text-[#171717]">Gradtwin – Chennai</strong> and responsive React 19 / TypeScript web applications at{' '}
+                <strong className="font-semibold text-[#171717]">NPGrowvex</strong>, I combine computer science engineering with machine learning, predictive modeling, and natural language processing.
+              </p>
+            </ScrollReveal>
+
+            <ScrollReveal delay={240}>
+              <div className="border-t border-[#D8D4CA] divide-y divide-[#D8D4CA] text-sm">
+                <div className="py-3.5 flex justify-between gap-4">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#777777]">Current Location</span>
+                  <span className="font-medium text-right">{resumeData.personal.currentLocation}</span>
                 </div>
-
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
-                  <BookOpen className="w-4 h-4 text-electric-500 shrink-0" />
-                  <div>
-                    <span className="text-xs text-slate-400 block font-mono">Education</span>
-                    <span className="font-medium text-slate-800 dark:text-slate-200">BE Computer Science (73.76%)</span>
-                  </div>
+                <div className="py-3.5 flex justify-between gap-4">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#777777]">Native Location</span>
+                  <span className="font-medium text-right">{resumeData.personal.nativeLocation}</span>
+                </div>
+                <div className="py-3.5 flex justify-between gap-4">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#777777]">Availability</span>
+                  <span className="font-medium text-[#315BFF] text-right">Open to Full-Time / AI Roles</span>
+                </div>
+                <div className="py-3.5 flex justify-between gap-4">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#777777]">Education</span>
+                  <span className="font-medium text-right">BE Computer Science (73.76%)</span>
+                </div>
+                <div className="py-3.5 flex justify-between gap-4">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#777777]">Email</span>
+                  <a
+                    href={`mailto:${resumeData.personal.email}`}
+                    className="font-medium hover:text-[#315BFF] transition-colors text-right truncate"
+                  >
+                    {resumeData.personal.email}
+                  </a>
+                </div>
+                <div className="py-3.5 flex justify-between gap-4">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#777777]">Phone</span>
+                  <a
+                    href={`tel:${resumeData.personal.phone.replace(/[^0-9+]/g, '')}`}
+                    className="font-medium hover:text-[#315BFF] transition-colors text-right"
+                  >
+                    {resumeData.personal.phone}
+                  </a>
                 </div>
               </div>
-
-              {/* Social Links */}
-              <div className="pt-2 flex items-center gap-3">
-                <a
-                  href={resumeData.personal.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 flex items-center justify-center gap-2 p-2.5 rounded-xl bg-[#0a66c2]/10 hover:bg-[#0a66c2] text-[#0a66c2] hover:text-white font-medium text-xs transition-all"
-                >
-                  <LinkedinIcon className="w-4 h-4" />
-                  <span>LinkedIn ({resumeData.personal.linkedinUsername})</span>
-                </a>
-                <a
-                  href={resumeData.personal.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 flex items-center justify-center gap-2 p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-900 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 hover:text-white font-medium text-xs transition-all"
-                >
-                  <GithubIcon className="w-4 h-4" />
-                  <span>GitHub ({resumeData.personal.githubUsername})</span>
-                </a>
-              </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </div>
